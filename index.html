@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos - API</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+    <header class="header">
+        <h1>Catálogo de Productos</h1>
+        <p>Consumo de API externa</p>
+    </header>
+    
+    <main class="container">
+        <!--Aqui se mostraran los controles de interaccion-->
+        <section class="controls" aria-label="Filtros y acciones">
+            <div class="control-group">
+                <label for="category-filter">Categoría:</label>
+                <select id="category-filter">
+                    <option value="all">Todas las categorías</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="search-input">Buscar:</label>
+                <input type="text" id="search-input" placeholder="Nombre del producto..." />
+            </div>
+            <button id="reload-btn" type="button">Recargar datos</button>
+        </section>
+
+        <!-- Mensajes de estado, ya sea para carga completada, éxito o error en el proceso-->
+        <div id="status-message" class="status" role="status" aria-live="polite"></div>
+
+        <!-- Resumen calculado con reduce -->
+        <section id="summary-bar" class="summary" aria-label="Resumen de datos"></section>
+
+        <!--Contenedor dinamico de productos-->
+        <section id="products-grid" class="grid" aria-label="Lista de productos"></section>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
